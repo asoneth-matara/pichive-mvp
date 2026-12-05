@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pichive: Voice Piano Studio Warm-Ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8E8; --surface:#FFFFFF; --surface2:#FFF1C7; --ink:#1A1E1B; --muted:#6B7280; --line:#EADFC2;
+  --honey:#E9A426; --honey-dark:#B7790A; --teal:#0F766E; --teal-light:#CCFBF1; --coral:#E85D3F; --radius:20px;
+  --shadow:0 10px 30px rgba(90,60,0,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141512; --surface:#1E201D; --surface2:#2A2416; --ink:#F7F1DE; --muted:#A8A99F; --line:#33352E; --teal-light:#134E4A; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
+button,input,select{font:inherit}
+button{min-height:48px}
+.wrap{max-width:880px;margin:0 auto;padding:18px 18px 110px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:8px 0 14px}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:42px;letter-spacing:-.03em;line-height:.9}
+.logo span{color:var(--honey-dark)}
+.studio{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal);margin-top:6px}
+.free-pill{background:var(--ink);color:var(--bg);padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.hero{background:var(--ink);color:#FFF8E8;border-radius:28px;padding:26px;overflow:hidden;position:relative}
+.hero h1{font-family:Fraunces,Georgia,serif;font-size:38px;line-height:.95;margin:6px 0 10px;letter-spacing:-.02em}
+.hero p{opacity:.88;margin:0;max-width:560px}
+.honeycomb{position:absolute;right:-10px;top:-10px;font-size:110px;opacity:.14;line-height:1}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--honey)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-top:16px}
+.card h2,.card h3{margin:0 0 8px;line-height:1.05}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:28px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:14px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}}
+label{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);margin:8px 0 14px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.chip.active{background:var(--honey);border-color:var(--honey);color:#1A1E1B}
+.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--honey);color:#1A1E1B}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-teal{background:var(--teal);color:white}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-full{width:100%}
+.mode{cursor:pointer;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.mode strong{font-family:Fraunces,Georgia,serif;font-size:22px;display:block}
+.mode .meta{color:var(--teal);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.check{grid-template-columns:repeat(4,1fr)}}
+.check button{border-radius:16px;border:1.5px solid var(--line);background:var(--surface2);padding:14px 10px;font-weight:800;cursor:pointer;color:var(--ink)}
+.check button.active{background:var(--teal);color:white;border-color:var(--teal)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px;display:flex;gap:4px;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.25);width:min(520px,calc(100% - 24px))}
+.nav button{flex:1;border:0;background:transparent;color:inherit;border-radius:999px;font-weight:800;cursor:pointer;padding:10px 4px}
+.nav button.active{background:var(--honey);color:#1A1E1B}
+.view{display:none}.view.active{display:block}
+.piano{display:flex;gap:3px;overflow:hidden;padding:14px;background:#111;border-radius:14px;margin:14px 0}
+.key{flex:1;height:74px;background:#FFF8E8;border-radius:0 0 6px 6px;position:relative}
+.key.black{background:#222;height:48px;flex:.6;margin:0 -8px;z-index:2;border-radius:0 0 4px 4px}
+.key.on{background:var(--honey)}
+.meter{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal);width:0%;transition:width .15s}
+.big-note{font-family:Fraunces,Georgia,serif;font-size:64px;text-align:center;line-height:1}
+.breath{width:170px;height:170px;border-radius:50%;background:var(--teal-light);border:3px solid var(--teal);margin:14px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;text-align:center;transition:transform 4s ease;padding:14px}
+#breathPhase{font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+#breathNum{font-family:Fraunces,Georgia,serif;font-size:56px;line-height:1;display:block;min-height:58px}
+#breathSummary{line-height:1.3}
+.tag{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--surface2);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:var(--honey)}
+.list{list-style:none;padding:0;margin:0}.list li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.list li:last-child{border:0}
+.stars{color:var(--honey-dark);letter-spacing:2px}
+.notice{background:#FEF3C7;color:#78350F;border-radius:14px;padding:13px 15px;font-size:14px}
+@media(prefers-color-scheme:dark){.notice{background:#451A03;color:#FDE68A}}
+.small{font-size:13px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="logo">Pichive<span>.</span></div><div class="studio">Voice Piano Studio • Warm up, every day</div></div>
+    <div class="free-pill">FREE FOR STUDENTS</div>
+  </header>
+
+  <!-- ONBOARDING -->
+  <section id="view-welcome" class="view active">
+    <div class="hero"><div class="honeycomb">⬡⬡</div><div class="kicker">No recording. No homework to make. Just sing.</div><h1>Your voice,<br>warmed up<br>in minutes.</h1><p>Built for Voice Piano Studio students. Pichive listens, guides, and adjusts to how your voice feels today, with a built-in coach, so you can start the moment you open it.</p></div>
+
+    <div class="card">
+      <h2>Start in 30 seconds</h2><p class="muted">Tell Pichive who you are once. Every session is then built inside your comfortable range.</p>
+      <label for="nameInput">Your first name</label>
+      <input id="nameInput" type="text" placeholder="e.g. Maya" autocomplete="given-name">
+      <label>Your voice part</label>
+      <div class="chips" id="partChips">
+        <button class="chip active" data-part="Not sure yet" data-base="60">Not sure yet</button>
+        <button class="chip" data-part="Soprano" data-base="64">Soprano</button>
+        <button class="chip" data-part="Alto" data-base="59">Alto</button>
+        <button class="chip" data-part="Tenor" data-base="57">Tenor</button>
+        <button class="chip" data-part="Bass" data-base="50">Bass</button>
+      </div>
+      <div style="margin-top:16px;background:var(--surface2);border-radius:14px;padding:14px">
+        <strong>🎧 Find your middle note</strong><p class="small muted" style="margin:4px 0 10px">Tap play, hum along, and tell us if it feels comfortable. Pichive uses this as the centre of your warm-ups.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-dark" id="playMiddle">▶ Hear my middle note</button><button class="btn btn-ghost" id="lowerBtn">Lower</button><button class="btn btn-ghost" id="higherBtn">Higher</button></div>
+        <p id="middleLabel" style="font-weight:800;margin:10px 0 0">Middle note: C4, comfortable for most beginners</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="startBtn" style="margin-top:16px">Start warming up →</button>
+      <p class="small muted" style="text-align:center">Free to try • No account • No download • Works in your browser</p>
+    </div>
+    <div class="card"><h3>How Pichive is different</h3><div class="grid grid2"><div><strong>🎙️ It listens</strong><p class="muted small">Turn on your mic and Pichive checks your pitch on your device. Nothing is recorded or sent anywhere.</p></div><div><strong>💛 It never just scores you</strong><p class="muted small">You always get one plain-language fix you can try right away, not a number.</p></div><div><strong>🌿 It protects your voice</strong><p class="muted small">Sore or tired today? You are routed to Gentle Day, with rest built in.</p></div><div><strong>🏠 Hands-off for your teacher</strong><p class="muted small">The coach voice, exercises and encouragement are built in. Imani does not have to record or write a thing.</p></div></div></div>
+  </section>
+
+  <!-- TODAY -->
+  <section id="view-today" class="view">
+    <div class="hero"><div class="kicker" id="dateLine">Today</div><h1 id="greeting">Hello!</h1><p id="focusLine">Today's focus: Resonance &amp; Ease</p><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="tag" style="background:#FFF;color:#111">🔥 <span id="streakText">0-day streak</span></span><span class="tag" style="background:#FFF;color:#111" id="minsText">0 mins this week</span></div></div>
+
+    <div class="card"><h2>How does your voice feel?</h2><p class="muted small">Be honest. This changes your whole session.</p><div class="check" id="checkin"><button data-feel="Great">✨ Great</button><button data-feel="Good" class="active">👍 Good</button><button data-feel="Tired">😴 Tired</button><button data-feel="Sore">🌿 Sore / hoarse</button></div><p id="checkinNote" class="small" style="font-weight:700;margin-top:10px"></p></div>
+
+    <h2 style="font-family:Fraunces,serif;margin:22px 0 4px">Choose your session</h2><p class="muted" style="margin:0 0 6px">Daily mix rotates automatically, so you will not do the same warm-up two days in a row.</p>
+    <div class="grid grid2" id="modes"></div>
+
+    <div class="card"><h3>Today's mix: all five categories</h3><ul class="list" id="todayMix"></ul></div>
+  </section>
+
+  <!-- SESSION -->
+  <section id="view-session" class="view">
+    <button class="btn btn-ghost" id="exitSession">← Back to Today</button>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px"><span class="tag" id="sessCat">Breath &amp; Body</span><span class="small muted" id="sessCount">1 of 5</span></div>
+      <div class="progress" style="margin:12px 0"><i id="sessBar"></i></div>
+      <h2 id="exTitle">Box Breathing</h2><p id="exInstr" class="muted"></p>
+      <div id="breathBox" class="hidden"><p class="small" style="text-align:center;font-weight:800;margin:0 0 4px">You do not need to count. Pichive counts for you.</p><p class="small muted" style="text-align:center;margin:0">Follow the big number on the circle. One number appears for each second, with a soft tick for each second, so you can just breathe and listen.</p><div class="breath" id="breathCircle"><span id="breathPhase">Ready</span><span id="breathNum"></span><span id="breathSummary">Breathe in 4, hold 4, out 6</span></div><div id="breathDots" aria-hidden="true" style="display:flex;gap:6px;justify-content:center;margin:2px 0 10px;min-height:10px"></div><p id="breathStatus" class="small" style="text-align:center;font-weight:700;margin:0 0 10px">Tap Start and follow the count.</p><button class="btn btn-teal btn-full" id="breathBtn">Start breathing guide</button></div>
+      <div id="pitchBox">
+        <div class="big-note" id="noteBadge">C4</div><p style="text-align:center" class="muted small">Your guide notes. Tap play, listen first, then sing.</p>
+        <div class="piano" id="piano"></div>
+        <button class="btn btn-primary btn-full" id="playGuide" style="font-size:17px">▶ Play guide notes</button>
+        <p id="audioNote" class="small" style="text-align:center;font-weight:700"></p>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-dark" id="micBtn" style="flex:1">🎙️ Turn mic on</button><button class="btn btn-ghost" id="coachBtn" style="flex:1">🔊 Coach: On</button></div>
+        <div id="pitchReadout" class="hidden" style="margin-top:14px;background:var(--surface2);padding:14px;border-radius:14px"><div style="display:flex;justify-content:space-between"><strong id="heardNote">Listening…</strong><span id="centsText"></span></div><div class="meter" style="margin-top:8px"><i id="pitchMeter"></i></div><p id="pitchMsg" class="small" style="margin:8px 0 0"></p></div>
+      </div>
+      <div style="margin-top:18px"><label>How did that feel?</label><div class="check" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><button data-rate="easy">😊 Felt easy</button><button data-rate="wobbly">🌀 A bit wobbly</button><button data-rate="strained">⚠️ Strained</button></div></div>
+      <div id="feedback" class="notice hidden" style="margin-top:14px"></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-ghost" id="repeatBtn" style="flex:1">↺ Repeat</button><button class="btn btn-dark" id="nextBtn" style="flex:2">Next exercise →</button></div>
+      <p class="small muted" id="coachLine" style="margin-top:12px"></p>
+    </div>
+  </section>
+
+  <!-- COMPLETE -->
+  <section id="view-done" class="view"><div class="card" style="text-align:center;padding:34px 22px"><div style="font-size:52px">🐝</div><h2 id="doneTitle">Well done!</h2><p id="doneText" class="muted"></p><div class="grid grid2" style="text-align:left;margin-top:16px"><div style="background:var(--surface2);padding:16px;border-radius:14px"><strong id="doneMins">0 minutes</strong><br><span class="small muted">warmed up today</span></div><div style="background:var(--surface2);padding:16px;border-radius:14px"><strong id="doneCount">0 exercises</strong><br><span class="small muted">completed</span></div></div><button class="btn btn-primary btn-full" id="doneHome" style="margin-top:16px">Back to Today</button><button class="btn btn-ghost btn-full" id="doneStudio" style="margin-top:8px">See my Studio progress</button></div></section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="view"><h2 style="font-family:Fraunces,serif;font-size:32px">Exercise Library</h2><p class="muted">25 standard exercises in five categories. The daily mix pulls from here so your voice gets variety without you having to plan it.</p><div class="chips" id="libFilters"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Breath & Body">Breath &amp; Body</button><button class="chip" data-filter="Humming & Resonance">Humming</button><button class="chip" data-filter="Pitch & Slides">Pitch &amp; Slides</button><button class="chip" data-filter="Vowels & Articulation">Vowels</button><button class="chip" data-filter="Range & Agility">Range &amp; Agility</button></div><div id="libList"></div></section>
+
+  <!-- STUDIO -->
+  <section id="view-studio" class="view">
+    <h2 style="font-family:Fraunces,serif;font-size:32px">Studio</h2><p class="muted">Your progress, and what your teacher sees, with no extra work for anyone.</p>
+    <div class="grid grid2"><div class="card" style="margin:0"><h3>Your week</h3><div style="display:flex;gap:6px;margin:12px 0" id="weekDots"></div><ul class="list" id="logList"><li><span>No sessions yet</span><span class="muted">Start today</span></li></ul></div>
+    <div class="card" style="margin:0"><h3>For Imani: Teacher View</h3><p class="small muted">Hands-off by design. Imani records nothing, writes nothing, and creates no exercises. At your lesson, show her this screen:</p><div style="background:var(--surface2);border-radius:14px;padding:14px"><strong id="teacherName">Student</strong> • <span id="teacherPart">Voice part</span><br><span class="small" id="teacherSummary">No sessions logged yet this week.</span><br><span class="stars">★★★★★</span> <span class="small">Readiness based on consistency, not perfection</span></div><p class="small" style="margin-top:12px"><strong>Share at your lesson:</strong> Show this Studio tab, or tell Imani your streak. In this free MVP your log lives in this browser session, so open Pichive on the same device each day during the trial.</p></div></div>
+    <div class="card"><h3>About Voice Piano Studio</h3><p class="muted">Pichive is the warm-up companion for Voice Piano Studio, founded by Imani Achokah. The studio's coach voice, exercise library and encouragement are built into Pichive so every student gets the same warm, consistent start, whether it is lesson day or not.</p><p><strong>Questions?</strong> Ask Imani at your next lesson.</p></div>
+  </section>
+</div>
+
+<nav class="nav hidden" id="bottomNav"><button data-nav="today" class="active">☀️ Today</button><button data-nav="library">📚 Library</button><button data-nav="studio">🏠 Studio</button></nav>
+
+<script>
+var NOTE_NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function midiName(m){return NOTE_NAMES[m%12]+(Math.floor(m/12)-1)}
+function freq(m){return 440*Math.pow(2,(m-69)/12)}
+
+var LIBRARY=[
+ {cat:"Breath & Body",title:"Box Breathing Reset",level:"Gentle",pattern:[],instr:"Stand tall, shoulders down. You do not need to count. Tap Start breathing guide and Pichive counts for you, one big number for each second. Breathe in as it counts to 4, hold as it counts to 4, and let it out slowly as it counts to 6. Feel your ribs expand sideways.",tip:"If your shoulders rise, let them drop; the breath goes low.",fix:"Try it seated with one hand on your belly to feel the breath go low."},
+ {cat:"Breath & Body",title:"Hiss & Release",level:"Gentle",pattern:[],instr:"You do not need to count. Tap Start breathing guide and Pichive counts for you. Breathe in as it counts to 4, then let it out on a steady 'sss' as it counts to 8. Keep the hiss even, like air from a tyre.",tip:"An even hiss means an even breath; that is what singing needs.",fix:"Shorten the hiss and aim for steadiness first, length second."},
+ {cat:"Breath & Body",title:"Shoulder Drop & Sigh",level:"Gentle",pattern:[0],instr:"Lift your shoulders to your ears, drop them, and sigh out on 'haaa' sliding down. Shake out any tension.",tip:"Tension in the neck becomes tension in the voice. Let it go first.",fix:"Do two more sighs, smaller each time, until your jaw feels loose."},
+ {cat:"Breath & Body",title:"Counted Breath Ladder",level:"Core",pattern:[],instr:"You do not need to count. Tap Start breathing guide and Pichive counts for you, one big number for each second. First breathe in to 3 and out to 3. Then in to 3 and out to 5. Then in to 3 and out to 7. Stay relaxed throughout.",tip:"Longer out-breaths build control for long phrases.",fix:"If you feel tight, return to the 3-out step and stay there today."},
+ {cat:"Breath & Body",title:"Rib Stretch Breath",level:"Core",pattern:[0,0],instr:"Hands on your ribs. Breathe into your hands, hold the stretch for 2, then sing a soft 'voo' as you release.",tip:"Feel the ribs stay open as you sing; do not let them collapse.",fix:"Sing the 'voo' quieter; control comes from breath, not pushing."},
+ {cat:"Humming & Resonance",title:"Gentle Hum Ladder",level:"Gentle",pattern:[0,2,4,2,0],instr:"Lips closed, hum 'mmm' on each note. Feel a gentle buzz on your lips.",tip:"The buzz means the sound is forward and free.",fix:"Hum quieter and think 'sleepy'; ease finds the buzz faster than force."},
+ {cat:"Humming & Resonance",title:"Lip Trill Slides",level:"Core",pattern:[0,4,7,4,0],instr:"Blow air through loose lips to make a 'brrr' and slide through the notes. Keep the trill going the whole way.",tip:"If the trill stops, you need a little more air, not more push.",fix:"Start the trill without pitch first, then add the slide."},
+ {cat:"Humming & Resonance",title:"NG Siren",level:"Core",pattern:[0,7,0],instr:"Make the 'ng' of 'sing' and siren gently up and down. Keep it smooth, no bumps.",tip:"Imagine the sound riding on one unbroken line.",fix:"Make the siren smaller and slower until it smooths out."},
+ {cat:"Humming & Resonance",title:"Chewy Hum",level:"Gentle",pattern:[0,2,0,-2,0],instr:"Hum while pretending to chew something soft and chewy. This loosens the jaw while you resonate.",tip:"A loose jaw is a free voice. Keep chewing.",fix:"Drop the pitch a step if your jaw tightens."},
+ {cat:"Humming & Resonance",title:"Hum to 'Ma'",level:"Core",pattern:[0,2,4,4,2,0],instr:"Start each note humming, then open to 'ma' without changing the feeling of buzz.",tip:"Carry the hum's ease into the open vowel.",fix:"Stay on the hum longer and open to 'ma' at the very last moment."},
+ {cat:"Pitch & Slides",title:"Slow Pitch Slides",level:"Core",pattern:[0,5,0,-3,0],instr:"On 'ooo', slide slowly between notes like a slide, not steps. Listen to the guide first.",tip:"Slides teach your ear and voice to travel together.",fix:"Slow down by half; accuracy lives at slow speeds."},
+ {cat:"Pitch & Slides",title:"Five-Note Scale",level:"Core",pattern:[0,2,4,5,7,5,4,2,0],instr:"Sing 'doo' up five notes and back. Keep each note clean and even.",tip:"Think the next note before you sing it.",fix:"Point at each note in the air as you sing; it helps your ear aim."},
+ {cat:"Pitch & Slides",title:"Octave Gentle Jump",level:"Stretch",pattern:[0,12,0],instr:"Sing low, then float to the same note an octave higher on 'wee'. Keep it light.",tip:"Think 'lighter' as you go higher, never 'louder'.",fix:"Use a slide up instead of a jump until it feels easy."},
+ {cat:"Pitch & Slides",title:"Echo Matching",level:"Core",pattern:[0,4,2,5],instr:"Listen to the guide notes, then echo them exactly on 'la'. This is your ear-training for the day.",tip:"Hear the whole pattern in your head before you start.",fix:"Echo one note at a time until the pattern sticks."},
+ {cat:"Pitch & Slides",title:"Descending Ease",level:"Gentle",pattern:[7,5,4,2,0],instr:"Start comfortably high and float down on 'loo'. High notes often feel easier coming down.",tip:"Let gravity help: float down, do not push down.",fix:"Start one note lower and keep the same floaty feeling."},
+ {cat:"Vowels & Articulation",title:"Vowel Ladder: Ee, Eh, Ah",level:"Core",pattern:[0,0,0],instr:"On one comfortable note, sing 'ee, eh, ah, eh, ee'. Keep the sound steady as the vowel changes.",tip:"Only your mouth changes shape; the breath stays the same.",fix:"Make the vowel changes smaller and keep the buzz constant."},
+ {cat:"Vowels & Articulation",title:"Ma, Meh, Mi, Mo, Mu",level:"Core",pattern:[0,2,4,2,0],instr:"One vowel per note, in order. Crisp lips on the 'm', open and free on the vowel.",tip:"This is diction and pitch in one exercise.",fix:"Whisper the pattern first to learn the mouth shapes."},
+ {cat:"Vowels & Articulation",title:"Tongue Twister Tune",level:"Stretch",pattern:[0,2,4,5,4,2,0],instr:"Sing 'red leather, yellow leather' slowly on the pattern. Clear words, relaxed jaw.",tip:"Slow and clear beats fast and muddy, every time.",fix:"Drop to speaking it in rhythm, then add pitch back."},
+ {cat:"Vowels & Articulation",title:"Open Ah Arpeggio",level:"Core",pattern:[0,4,7,4,0],instr:"Sing 'ah' up and down. Jaw dropped, tongue relaxed, sound warm.",tip:"Think of a yawn to find the open 'ah' space.",fix:"Put a fingertip between your front teeth to check the jaw space, then remove it and keep the feeling."},
+ {cat:"Vowels & Articulation",title:"Diction Dots",level:"Core",pattern:[0,0,2,2,4,4,0],instr:"Short, light notes on 'da-da, de-de, di-di, da'. Like dots, not hammer blows.",tip:"Light and bouncy keeps the throat free.",fix:"Make the notes half as loud and twice as bouncy."},
+ {cat:"Range & Agility",title:"Light Arpeggio Climb",level:"Stretch",pattern:[0,4,7,12,7,4,0],instr:"Float up the arpeggio on 'loo' and back down. Light the whole way.",tip:"The top note should feel like the easiest, not the hardest.",fix:"Stop two notes earlier today and own that range first."},
+ {cat:"Range & Agility",title:"Fast Five Bounce",level:"Stretch",pattern:[0,2,4,5,7,7,5,4,2,0],instr:"Five notes up and down on 'la', bouncy and even. Start slow, then a little quicker.",tip:"Evenness matters more than speed.",fix:"Slow it right down until every note is equal, then speed up one notch."},
+ {cat:"Range & Agility",title:"Range Stretch Siren",level:"Stretch",pattern:[-2,10,-2],instr:"Siren on 'ooo' from low to your comfortable high and back. Never past comfortable.",tip:"Comfortable is the rule: stretch means explore, not strain.",fix:"Shrink the siren until the whole thing feels easy, then grow it by one note."},
+ {cat:"Range & Agility",title:"Staccato Stars",level:"Core",pattern:[0,4,7,12],instr:"Short, sparkling notes on 'ha', like stars popping. Belly does the bouncing, throat stays free.",tip:"Each 'ha' is a little laugh; keep it joyful.",fix:"Use 'hee' quietly if 'ha' feels pushy."},
+ {cat:"Range & Agility",title:"Melody Maker",level:"Core",pattern:[0,4,7,9,7,4,2,0],instr:"A little tune on 'doo' that uses your whole comfortable range. Sing it like you mean it.",tip:"This is where warm-ups become music. Enjoy it.",fix:"Hum the tune first, then open to 'doo'."}
+];
+var MODES=[
+ {id:"full",name:"Full Warm-Up",mins:15,count:8,desc:"The complete routine. All five categories, in the right order.",icon:"🌞"},
+ {id:"quick",name:"Quick Tune-Up",mins:5,count:4,desc:"Short on time? Breath, hum, pitch and one vowel, and you are done.",icon:"⚡"},
+ {id:"gentle",name:"Gentle Day",mins:8,count:5,desc:"For tired or sore voices. Soft, low and kind, with rest built in.",icon:"🌿"},
+ {id:"before",name:"Before You Sing",mins:7,count:5,desc:"Right before a lesson, rehearsal or performance.",icon:"🎤"}
+];
+var ENCOURAGE=["You showed up, and that is how voices grow.","Small, daily warm-ups beat one big one every time.","Your voice is an instrument God gave you. Care for it well.","Consistency is your superpower. One more day done.","Notice how much freer that last note felt? That is progress."];
+
+var state={name:"",part:"Not sure yet",base:60,feel:"Good",mode:null,session:[],idx:0,logs:[],coach:true,filter:"All"};
+var audioCtx=null, micStream=null, analyser=null, micOn=false, pitchRAF=null;
+
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active")});$(id).classList.add("active");window.scrollTo(0,0);var nav=$("bottomNav"); if(id==="view-welcome"||id==="view-session"||id==="view-done"){nav.classList.add("hidden")}else{nav.classList.remove("hidden")}}
+function ensureAudio(){ if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(audioCtx&&audioCtx.state==="suspended"){audioCtx.resume()} return audioCtx }
+function playNote(midi,when,dur){ var ctx=ensureAudio(); if(!ctx){$("audioNote").textContent="Sound is blocked. Check volume and the silent switch, then tap again.";return} var t=ctx.currentTime+ (when||0); var o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain(); o.type="triangle"; o.frequency.value=freq(midi); o2.type="sine"; o2.frequency.value=freq(midi)*2; var g2=ctx.createGain(); g2.gain.value=.18; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.55,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+(dur||1.1)); o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ctx.destination); o.start(t); o2.start(t); o.stop(t+(dur||1.1)+.05); o2.stop(t+(dur||1.1)+.05); }
+function playPattern(pat){ if(!pat||!pat.length){$("audioNote").textContent="This is a breathing exercise, so no guide notes are needed.";return} ensureAudio(); pat.forEach(function(off,i){ playNote(state.base+off, i*0.85, 1.0); highlightKey(state.base+off,i*850); }); $("noteBadge").textContent=pat.map(function(o){return midiName(state.base+o)}).join(" · "); $("audioNote").textContent="Playing now. Listen first, then sing it back."; }
+function speak(text){ if(!state.coach||!("speechSynthesis" in window))return; try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.rate=.96; u.pitch=1.05; speechSynthesis.speak(u);}catch(e){} }
+function highlightKey(midi,delay){ setTimeout(function(){ document.querySelectorAll(".key").forEach(function(k){k.classList.remove("on")}); var el=document.querySelector('[data-midi="'+midi+'"]'); if(el)el.classList.add("on"); },delay||0); }
+function buildPiano(){ var p=$("piano"); p.innerHTML=""; for(var m=state.base-7;m<=state.base+7;m++){ var name=midiName(m); var d=document.createElement("div"); d.className="key"+(name.indexOf("#")>-1?" black":""); d.setAttribute("data-midi",m); p.appendChild(d);} }
+
+// onboarding
+document.querySelectorAll("#partChips .chip").forEach(function(c){ c.addEventListener("click",function(){ document.querySelectorAll("#partChips .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); state.part=c.getAttribute("data-part"); state.base=parseInt(c.getAttribute("data-base"),10); $("middleLabel").textContent="Middle note: "+midiName(state.base)+", a comfortable centre for "+state.part; }); });
+$("playMiddle").addEventListener("click",function(){ playNote(state.base,0,1.4); $("middleLabel").textContent="That was "+midiName(state.base)+". Hum along. Does it sit comfortably?"; });
+$("lowerBtn").addEventListener("click",function(){ state.base=Math.max(43,state.base-2); playNote(state.base,0,1.2); $("middleLabel").textContent="Middle note: "+midiName(state.base); });
+$("higherBtn").addEventListener("click",function(){ state.base=Math.min(72,state.base+2); playNote(state.base,0,1.2); $("middleLabel").textContent="Middle note: "+midiName(state.base); });
+$("startBtn").addEventListener("click",function(){ var n=$("nameInput").value.trim(); state.name=n||"Singer"; buildToday(); show("view-today"); speak("Hello "+state.name+". Let's warm up your voice."); });
+
+// today
+function daySeed(){ var d=new Date(); return d.getFullYear()*1000 + (Math.floor((d - new Date(d.getFullYear(),0,0))/86400000)); }
+function todaysPick(cat,offset){ var items=LIBRARY.filter(function(x){return x.cat===cat}); return items[(daySeed()+offset)%items.length]; }
+function buildToday(){
+ $("greeting").textContent="Hello, "+state.name+"!";
+ var foci=["Resonance & Ease","Breath & Freedom","Pitch & Listening","Vowels & Clarity","Range & Joy"]; $("focusLine").textContent="Today's focus: "+foci[daySeed()%foci.length];
+ var d=new Date(); $("dateLine").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+ var modes=$("modes"); modes.innerHTML="";
+ MODES.forEach(function(m){ var b=document.createElement("button"); b.className="mode"; b.innerHTML="<span class='meta'>"+m.icon+" "+m.mins+" min • "+m.count+" exercises</span><strong>"+m.name+"</strong><span class='muted small'>"+m.desc+"</span>"; b.addEventListener("click",function(){ startSession(m) }); modes.appendChild(b); });
+ var cats=["Breath & Body","Humming & Resonance","Pitch & Slides","Vowels & Articulation","Range & Agility"]; var mix=$("todayMix"); mix.innerHTML="";
+ cats.forEach(function(c,i){ var ex=todaysPick(c,i); var li=document.createElement("li"); li.innerHTML="<span><strong>"+c+"</strong><br><span class='muted small'>"+ex.title+"</span></span><span class='tag'>"+ex.level+"</span>"; mix.appendChild(li); });
+ renderStudio();
+}
+document.querySelectorAll("#checkin button").forEach(function(b){ b.addEventListener("click",function(){ document.querySelectorAll("#checkin button").forEach(function(x){x.classList.remove("active")}); b.classList.add("active"); state.feel=b.getAttribute("data-feel"); var note=$("checkinNote"); if(state.feel==="Sore"){ note.textContent="🌿 Sore voice today. Pichive recommends Gentle Day. No pushing, lots of rest, and stop if it hurts."; } else if(state.feel==="Tired"){ note.textContent="😴 Tired voice. Start with Gentle Day or keep your Full Warm-Up soft and low."; } else { note.textContent="Great, your full range of sessions is open today."; } }); });
+
+function startSession(mode){
+ if(state.feel==="Sore" && mode.id!=="gentle"){ if(!confirmGentle()){} mode=MODES[2]; }
+ state.mode=mode; var cats=["Breath & Body","Humming & Resonance","Pitch & Slides","Vowels & Articulation","Range & Agility"];
+ var picks=[];
+ if(mode.id==="gentle"){ picks=LIBRARY.filter(function(x){return x.level==="Gentle"}); picks=picks.slice(0,5); }
+ else { cats.forEach(function(c,i){ picks.push(todaysPick(c,i+ (mode.id==="quick"?1:0))) }); if(mode.id==="full"){ picks.push(todaysPick("Pitch & Slides",3)); picks.push(todaysPick("Range & Agility",2)); picks.push(todaysPick("Vowels & Articulation",4)); } if(mode.id==="before"){ picks=picks.slice(0,5);} if(mode.id==="quick"){ picks=picks.slice(0,4);} }
+ state.session=picks; state.idx=0; show("view-session"); loadExercise();
+}
+function confirmGentle(){ return true; }
+function loadExercise(){
+ if(typeof stopBreathing==="function") stopBreathing(false);
+ var ex=state.session[state.idx]; $("sessCat").textContent=ex.cat; $("sessCount").textContent=(state.idx+1)+" of "+state.session.length; $("sessBar").style.width=Math.round(((state.idx)/state.session.length)*100)+"%";
+ $("exTitle").textContent=ex.title; $("exInstr").textContent=ex.instr; $("coachLine").textContent="Coach: "+ex.tip; $("feedback").classList.add("hidden");
+ var isBreath=ex.pattern.length===0; $("breathBox").classList.toggle("hidden",!isBreath); $("pitchBox").classList.toggle("hidden",isBreath);
+ if(isBreath){ var ph=$("breathPhase"); if(ph) ph.textContent="Ready"; var nm=$("breathNum"); if(nm) nm.textContent=""; var sm=$("breathSummary"); if(sm) sm.textContent=breathPlanFor(ex).summary; var st=$("breathStatus"); if(st) st.textContent="Tap Start and follow the count. Pichive counts each second for you."; var dt=$("breathDots"); if(dt) dt.innerHTML=""; var bb=$("breathBtn"); if(bb) bb.textContent="Start breathing guide"; var bc=$("breathCircle"); if(bc) bc.style.transform="scale(1)"; }
+ if(!isBreath){ buildPiano(); $("noteBadge").textContent=ex.pattern.map(function(o){return midiName(state.base+o)}).join(" · "); $("audioNote").textContent=""; }
+ speak(ex.title+". "+ex.tip);
+}
+$("playGuide").addEventListener("click",function(){ var ex=state.session[state.idx]; playPattern(ex.pattern); });
+var breathTimer=null, breathRunning=false;
+function breathPlanFor(ex){
+  if(!ex) return {summary:"Breathe in 4, hold 4, out 6",cycles:3,steps:[{label:"Breathe in",secs:4,scale:1.22},{label:"Hold",secs:4,scale:1.22},{label:"Breathe out",secs:6,scale:1}]};
+  if(ex.title.indexOf("Hiss")>-1) return {summary:"Breathe in 4, hiss out 8",cycles:3,steps:[{label:"Breathe in",secs:4,scale:1.22},{label:"Hiss out, sss",secs:8,scale:1}]};
+  if(ex.title.indexOf("Counted")>-1) return {summary:"In 3 out 3, then in 3 out 5, then in 3 out 7",cycles:1,steps:[{label:"Breathe in",secs:3,scale:1.22},{label:"Breathe out",secs:3,scale:1},{label:"Breathe in",secs:3,scale:1.22},{label:"Breathe out",secs:5,scale:1},{label:"Breathe in",secs:3,scale:1.22},{label:"Breathe out",secs:7,scale:1}]};
+  return {summary:"Breathe in 4, hold 4, out 6",cycles:3,steps:[{label:"Breathe in",secs:4,scale:1.22},{label:"Hold",secs:4,scale:1.22},{label:"Breathe out",secs:6,scale:1}]};
+}
+function playTick(isLast){
+  var ctx=ensureAudio(); if(!ctx) return;
+  try{ var t=ctx.currentTime; var o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=isLast?880:620; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(isLast?0.22:0.11,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.12); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.14); }catch(e){}
+}
+function stopBreathing(reset){
+  if(breathTimer){ clearTimeout(breathTimer); breathTimer=null; }
+  breathRunning=false;
+  var btn=$("breathBtn"); if(btn) btn.textContent="Start breathing guide";
+  var c=$("breathCircle"); if(c){ c.style.transition="transform .4s ease"; c.style.transform="scale(1)"; }
+  if(reset){
+    var ph=$("breathPhase"); if(ph) ph.textContent="Ready";
+    var num=$("breathNum"); if(num) num.textContent="";
+    var st=$("breathStatus"); if(st) st.textContent="Tap Start and follow the count.";
+    var dots=$("breathDots"); if(dots) dots.innerHTML="";
+    var ex=state.session[state.idx]; if(ex){ var sum=$("breathSummary"); if(sum) sum.textContent=breathPlanFor(ex).summary; }
+  }
+}
+$("breathBtn").addEventListener("click",function(){
+  if(breathRunning){ stopBreathing(true); return; }
+  var ex=state.session[state.idx]; if(!ex) return;
+  ensureAudio();
+  var plan=breathPlanFor(ex);
+  var flat=[];
+  for(var cy=0; cy<plan.cycles; cy++){ plan.steps.forEach(function(s){ flat.push({label:s.label,secs:s.secs,scale:s.scale,cycle:cy+1,total:plan.cycles}); }); }
+  breathRunning=true;
+  this.textContent="Stop breathing guide";
+  var phaseEl=$("breathPhase"), numEl=$("breathNum"), statusEl=$("breathStatus"), dotsEl=$("breathDots"), circle=$("breathCircle"), sumEl=$("breathSummary");
+  if(sumEl) sumEl.textContent=plan.summary;
+  var stepIdx=0, count=0;
+  function renderDots(secs,current){
+    dotsEl.innerHTML="";
+    for(var i=0;i<secs;i++){ var d=document.createElement("span"); d.style.cssText="width:10px;height:10px;border-radius:50%;display:inline-block;"+(i<current?"background:var(--teal)":"background:var(--line)"); dotsEl.appendChild(d); }
+  }
+  function finishBreathing(){
+    breathRunning=false; breathTimer=null;
+    phaseEl.textContent="Done"; numEl.textContent="✓"; dotsEl.innerHTML="";
+    circle.style.transition="transform .4s ease"; circle.style.transform="scale(1)";
+    statusEl.textContent="Done, 3 rounds complete. Notice how calm your breath feels.";
+    if(plan.cycles===1) statusEl.textContent="Done. Notice how calm your breath feels.";
+    $("breathBtn").textContent="Start again";
+    speak("Done. Notice how calm your breath feels.");
+  }
+  function beginStep(){
+    if(!breathRunning) return;
+    if(stepIdx>=flat.length){ finishBreathing(); return; }
+    var step=flat[stepIdx]; count=0;
+    phaseEl.textContent=step.label;
+    circle.style.transition="transform "+step.secs+"s ease";
+    circle.style.transform="scale("+step.scale+")";
+    statusEl.textContent=(step.total>1?("Round "+step.cycle+" of "+step.total+". "):"")+step.label+" for "+step.secs+". Pichive is counting for you.";
+    speak(step.label+" for "+step.secs);
+    renderDots(step.secs,0);
+    countStep();
+    function countStep(){
+      if(!breathRunning) return;
+      count++;
+      numEl.textContent=count;
+      renderDots(step.secs,count);
+      playTick(count===step.secs);
+      if(count<step.secs){ breathTimer=setTimeout(countStep,1000); }
+      else { stepIdx++; breathTimer=setTimeout(beginStep,500); }
+    }
+  }
+  beginStep();
+});
+$("coachBtn").addEventListener("click",function(){ state.coach=!state.coach; this.textContent=state.coach?"🔊 Coach: On":"🔇 Coach: Off"; if(!state.coach && "speechSynthesis" in window) speechSynthesis.cancel(); });
+$("repeatBtn").addEventListener("click",function(){ loadExercise(); });
+$("nextBtn").addEventListener("click",function(){ if(state.idx<state.session.length-1){ state.idx++; loadExercise(); } else { finishSession(); } });
+$("exitSession").addEventListener("click",function(){ stopMic(); if(typeof stopBreathing==="function") stopBreathing(true); show("view-today"); });
+document.querySelectorAll("[data-rate]").forEach(function(b){ b.addEventListener("click",function(){ var r=b.getAttribute("data-rate"); var ex=state.session[state.idx]; var fb=$("feedback"); fb.classList.remove("hidden"); if(r==="easy"){ fb.innerHTML="<strong>Nice, that one is yours.</strong> "+ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)]+" Tap Next when you are ready."; $("nextBtn").textContent="Next exercise →"; } else if(r==="wobbly"){ fb.innerHTML="<strong>One fix to try:</strong> "+ex.fix+" Tap Repeat and try just that one change."; $("nextBtn").textContent="Try fix, then Next →"; } else { fb.innerHTML="<strong>Stop pushing; soften.</strong> Drop the volume by half, lower by one note if you need to, and skip ahead if it still strains. A sore or strained voice needs rest, water, and no whispering."; } speak(fb.textContent); }); });
+
+function finishSession(){ stopMic(); var mins=state.mode.mins; state.logs.push({date:new Date(),mode:state.mode.name,mins:mins,count:state.session.length,feel:state.feel}); $("doneTitle").textContent="Well done, "+state.name+"!"; $("doneText").textContent=ENCOURAGE[daySeed()%ENCOURAGE.length]+" You completed your "+state.mode.name+", and your voice is ready."; $("doneMins").textContent=mins+" minutes"; $("doneCount").textContent=state.session.length+" exercises"; show("view-done"); renderStudio(); speak("Well done "+state.name+". Your warm up is complete."); }
+$("doneHome").addEventListener("click",function(){ buildToday(); show("view-today"); });
+$("doneStudio").addEventListener("click",function(){ show("view-studio"); });
+
+// mic pitch
+function autoCorrelate(buf,sr){ var SIZE=buf.length, rms=0; for(var i=0;i<SIZE;i++){rms+=buf[i]*buf[i]} rms=Math.sqrt(rms/SIZE); if(rms<0.01) return -1; var r1=0,r2=SIZE-1,th=0.2; for(var i=0;i<SIZE/2;i++){ if(Math.abs(buf[i])<th){r1=i;break} } for(var i=1;i<SIZE/2;i++){ if(Math.abs(buf[SIZE-i])<th){r2=SIZE-i;break} } buf=buf.slice(r1,r2); SIZE=buf.length; var c=new Array(SIZE).fill(0); for(var i=0;i<SIZE;i++) for(var j=0;j<SIZE-i;j++) c[i]+=buf[j]*buf[j+i]; var d=0; while(d<SIZE-1 && c[d]>c[d+1]) d++; var maxv=-1,maxp=-1; for(var i=d;i<SIZE;i++){ if(c[i]>maxv){maxv=c[i];maxp=i} } var T0=maxp; if(T0<=0) return -1; var x1=c[T0-1]||0,x2=c[T0],x3=c[T0+1]||0; var a=(x1+x3-2*x2)/2, bb=(x3-x1)/2; if(a) T0=T0-bb/(2*a); return sr/T0; }
+$("micBtn").addEventListener("click",function(){ if(micOn){ stopMic(); return; } if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $("audioNote").textContent="Mic is not available in this browser. Use the 'How did that feel?' buttons below; they work just as well."; return; } navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){ micStream=stream; ensureAudio(); var src=audioCtx.createMediaStreamSource(stream); analyser=audioCtx.createAnalyser(); analyser.fftSize=2048; src.connect(analyser); micOn=true; $("micBtn").textContent="🎙️ Mic on. Tap to stop"; $("pitchReadout").classList.remove("hidden"); tickPitch(); }).catch(function(){ $("audioNote").textContent="Mic permission was not given. No problem. Use the feeling buttons below; Pichive adjusts the same way."; }); });
+function tickPitch(){ if(!micOn) return; var buf=new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(buf); var f=autoCorrelate(buf,audioCtx.sampleRate); if(f>0){ var midi=Math.round(69+12*Math.log2(f/440)); var cents=Math.round(100*(69+12*Math.log2(f/440)-midi)); $("heardNote").textContent="You sang: "+midiName(midi); $("centsText").textContent=(cents===0?"Right on it":(cents>0?cents+"¢ sharp":Math.abs(cents)+"¢ flat")); $("pitchMeter").style.width=Math.max(5,Math.min(100,50+cents))+"%"; var target=state.base+(state.session[state.idx].pattern[0]||0); var diff=midi-target; $("pitchMsg").textContent= Math.abs(diff)<=0 ? "That matches your guide note. Lovely and centred." : (diff>0 ? "A touch high. Think the note a little lower and softer." : "A touch low. Lift the note gently, like a smile in the sound."); } else { $("heardNote").textContent="Listening… sing a note"; } pitchRAF=requestAnimationFrame(tickPitch); }
+function stopMic(){ micOn=false; if(pitchRAF) cancelAnimationFrame(pitchRAF); if(micStream){ micStream.getTracks().forEach(function(t){t.stop()}); micStream=null; } var b=$("micBtn"); if(b) b.textContent="🎙️ Turn mic on"; }
+
+// library
+function renderLibrary(){ var list=$("libList"); list.innerHTML=""; LIBRARY.filter(function(x){return state.filter==="All"||x.cat===state.filter}).forEach(function(ex){ var d=document.createElement("div"); d.className="card"; d.innerHTML="<span class='tag'>"+ex.cat+" • "+ex.level+"</span><h3 style='margin-top:8px'>"+ex.title+"</h3><p class='muted small'>"+ex.instr+"</p><button class='btn btn-ghost'>▶ Try this one</button>"; d.querySelector("button").addEventListener("click",function(){ if(!state.name){ state.name="Singer"; } state.mode=MODES[0]; state.session=[ex]; state.idx=0; show("view-session"); loadExercise(); }); list.appendChild(d); }); }
+document.querySelectorAll("#libFilters .chip").forEach(function(c){ c.addEventListener("click",function(){ document.querySelectorAll("#libFilters .chip").forEach(function(x){x.classList.remove("active")}); c.classList.add("active"); state.filter=c.getAttribute("data-filter"); renderLibrary(); }); });
+renderLibrary();
+
+// studio
+function renderStudio(){ var total=state.logs.reduce(function(a,l){return a+l.mins},0); $("minsText").textContent=total+" mins this week"; $("streakText").textContent=state.logs.length+" session"+(state.logs.length===1?"":"s")+" logged"; $("teacherName").textContent=state.name||"Student"; $("teacherPart").textContent=state.part; if(state.logs.length){ $("teacherSummary").textContent="Completed "+state.logs.length+" session(s), "+total+" minutes total. Last check-in: "+state.feel+". Last session: "+state.logs[state.logs.length-1].mode+"."; var ul=$("logList"); ul.innerHTML=""; state.logs.slice().reverse().forEach(function(l){ var li=document.createElement("li"); li.innerHTML="<span><strong>"+l.mode+"</strong><br><span class='muted small'>Voice felt: "+l.feel+"</span></span><span>"+l.mins+" min</span>"; ul.appendChild(li); }); } var wd=$("weekDots"); wd.innerHTML=""; var days=["M","T","W","T","F","S","S"]; days.forEach(function(d,i){ var s=document.createElement("span"); s.textContent=d; s.style.cssText="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;"+(i<state.logs.length?"background:var(--honey);color:#111":"background:var(--surface2);color:var(--muted)"); wd.appendChild(s); }); }
+
+// nav
+document.querySelectorAll("[data-nav]").forEach(function(b){ b.addEventListener("click",function(){ document.querySelectorAll("[data-nav]").forEach(function(x){x.classList.remove("active")}); b.classList.add("active"); var v=b.getAttribute("data-nav"); show("view-"+v); if(v==="today") buildToday(); }); });
+
+// warm audio on first touch (fixes silent guide notes on phones)
+document.addEventListener("pointerdown",function(){ ensureAudio(); },{once:true});
+</script>
+</body>
+</html>
